@@ -119,8 +119,9 @@ lities)))
         else:
             st.warning("В базе пока нет профессий для этой сферы.")
     else:
-        st.error("Не удалось загрузить базу профессий (Крис.xlsx). Проверьте, загружен ли файл на GitHub.") probabilities
-
+            st.error("Не удалось загрузить базу профессий (Крис.xlsx). Проверьте, загружен ли файл на GitHub.")
+            
+    probabilities = probabilities ** 2 
 
 
 
