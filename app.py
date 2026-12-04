@@ -100,7 +100,7 @@ if st.button("Узнать профессию", type="primary"):
         
         sphere_professions = professions_df[professions_df['Сфера'].str.strip() == best_sphere]
         
-       if not sphere_professions.empty:
+        if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
             # Создаем огромную HTML-таблицу с правильными названиями столбцов
