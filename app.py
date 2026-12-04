@@ -103,12 +103,17 @@ if st.button("Узнать профессию", type="primary"):
         if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
-            # Создаем красивую HTML-таблицу с крупным шрифтом
+            # Создаем огромную HTML-таблицу с правильными названиями столбцов
             html_table = """
-            <table style="width: 100%; border-collapse: collapse; font-size: 18px; margin-top: 10px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 15px; background-color: white;">
                 <tr style="background-color: #f2f2f2; color: #333;">
-                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left; width: 30%;">Профессия</th>
-                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Описание</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Профессия</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left; width: 25%;">Описание</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left; width: 15%;">Кому подходит</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Зарплата от</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Зарплата до</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Путь роста</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Актуальность</th>
                 </tr>
             """
             
@@ -116,7 +121,12 @@ if st.button("Узнать профессию", type="primary"):
                 html_table += f"""
                 <tr>
                     <td style="border: 1px solid #ddd; padding: 12px; font-weight: bold; color: #1f77b4;">{row['Профессия']}</td>
-                    <td style="border: 1px solid #ddd; padding: 12px; line-height: 1.5;">{row['Описание']}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px; line-height: 1.4; font-size: 15px;">{row['Описание']}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{row['Кому подходит']}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px; color: #28a745; font-weight: bold;">{row['Зарплата от']} ₽</td>
+                    <td style="border: 1px solid #ddd; padding: 12px; color: #28a745; font-weight: bold;">{row['Зарплата до']} ₽</td>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{row['Путь роста']}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px;">{row['Актуальность']}</td>
                 </tr>
                 """
             
@@ -125,15 +135,13 @@ if st.button("Узнать профессию", type="primary"):
             # Выводим таблицу на сайт
             st.markdown(html_table, unsafe_allow_html=True)
             
-            # Если хочешь вывести зарплату и рост отдельно под таблицей красивыми блоками:
-            st.markdown("---")
-            col1, col2, col3 = st.columns(3)
-            with col1:
-                st.metric(label="Зарплата", value=f"{row['Зарплата']} руб.")
-            with col2:
-                st.metric(label="Путь роста", value=row['Путь роста'])
-            with col3:
-                st.metric(label="Актуальность", value=row['Актуальность'])
+        else:
+            st.warning("В базе пока нет профессий для этой сферы.")
+    else:
+        st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
+
+
+
 
 
 
