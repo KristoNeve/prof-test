@@ -177,8 +177,8 @@ if not sphere_professions.empty:
             
 else:
     st.warning("В базе пока нет профессий для этой сферы.")
-    else:
-        st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
+else:
+    st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
             
            
 
