@@ -102,18 +102,38 @@ if st.button("Узнать профессию", type="primary"):
         
         if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
-            st.dataframe(
-                top_5[['Профессия', 'Описание','Кому подходит','Зарплата от','Зарплата до','Путь роста','Актуальность']], 
-                use_container_width=True,
-                hide_index=True
-            )
-        else:
-            st.warning("В базе пока нет профессий для этой сферы.")
-    else:
-        st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
-
-
-
+            
+            # Создаем красивую HTML-таблицу с крупным шрифтом
+            html_table = """
+            <table style="width: 100%; border-collapse: collapse; font-size: 18px; margin-top: 10px;">
+                <tr style="background-color: #f2f2f2; color: #333;">
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left; width: 30%;">Профессия</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Описание</th>
+                </tr>
+            """
+            
+            for index, row in top_5.iterrows():
+                html_table += f"""
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 12px; font-weight: bold; color: #1f77b4;">{row['Профессия']}</td>
+                    <td style="border: 1px solid #ddd; padding: 12px; line-height: 1.5;">{row['Описание']}</td>
+                </tr>
+                """
+            
+            html_table += "</table>"
+            
+            # Выводим таблицу на сайт
+            st.markdown(html_table, unsafe_allow_html=True)
+            
+            # Если хочешь вывести зарплату и рост отдельно под таблицей красивыми блоками:
+            st.markdown("---")
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                st.metric(label="Зарплата", value=f"{row['Зарплата']} руб.")
+            with col2:
+                st.metric(label="Путь роста", value=row['Путь роста'])
+            with col3:
+                st.metric(label="Актуальность", value=row['Актуальность'])
 
 
 
