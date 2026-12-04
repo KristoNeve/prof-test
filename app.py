@@ -103,7 +103,7 @@ if st.button("Узнать профессию", type="primary"):
         if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
-            # Создаем огромную HTML-таблицу с правильными названиями столбцов
+            # Начинаем собирать таблицу
             html_table = """
             <table style="width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 15px; background-color: white;">
                 <tr style="background-color: #f2f2f2; color: #333;">
@@ -117,6 +117,7 @@ if st.button("Узнать профессию", type="primary"):
                 </tr>
             """
             
+            # Добавляем строки с данными
             for index, row in top_5.iterrows():
                 html_table += f"""
                 <tr>
@@ -132,12 +133,15 @@ if st.button("Узнать профессию", type="primary"):
             
             html_table += "</table>"
             
-            # ⬇️ ВОТ ЭТА СТРОЧКА ДЕЛАЕТ МАГИЮ (unsafe_allow_html=True) ⬇️
+            # Отрисовываем таблицу (эта команда должна быть одна!)
             st.markdown(html_table, unsafe_allow_html=True)
             
         else:
             st.warning("В базе пока нет профессий для этой сферы.")
     else:
         st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
+
+
+
 
 
