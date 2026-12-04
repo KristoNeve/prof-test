@@ -103,7 +103,7 @@ if st.button("Узнать профессию", type="primary"):
         if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             st.dataframe(
-                top_5[['Профессия', 'Зарплата (руб)', 'Рост']], 
+                top_5[['Профессия', 'Описание','Кому подходит','Зарплата от','Зарплата до','Путь роста','Актуальность']], 
                 use_container_width=True,
                 hide_index=True
             )
