@@ -175,10 +175,10 @@ if not sphere_professions.empty:
             # Отрисовываем таблицу
             st.markdown(html_table, unsafe_allow_html=True)
             
-        else:
-            st.warning("В базе пока нет профессий для этой сферы.")
-        else:
-            st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
+else:
+    st.warning("В базе пока нет профессий для этой сферы.")
+else:
+    st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
             
            
 
