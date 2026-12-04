@@ -176,8 +176,8 @@ if not sphere_professions.empty:
             # ⬇️ ВОТ САМАЯ ВАЖНАЯ СТРОЧКА, БЕЗ НЕЁ БУДЕТ ТЕКСТ ⬇️
             st.markdown(html_table, unsafe_allow_html=True)
             
-        else:
-            st.warning("В базе пока нет профессий для этой сферы.")
+    else:
+        st.warning("В базе пока нет профессий для этой сферы.")
     else:
         st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
 
