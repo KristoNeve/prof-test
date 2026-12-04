@@ -100,7 +100,7 @@ if st.button("Узнать профессию", type="primary"):
         
         sphere_professions = professions_df[professions_df['Сфера'].str.strip() == best_sphere]
         
-        if not sphere_professions.empty:
+       if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
             # Создаем огромную HTML-таблицу с правильными названиями столбцов
@@ -132,19 +132,12 @@ if st.button("Узнать профессию", type="primary"):
             
             html_table += "</table>"
             
-            # Выводим таблицу на сайт
+            # ⬇️ ВОТ ЭТА СТРОЧКА ДЕЛАЕТ МАГИЮ (unsafe_allow_html=True) ⬇️
             st.markdown(html_table, unsafe_allow_html=True)
             
         else:
             st.warning("В базе пока нет профессий для этой сферы.")
     else:
         st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
-
-
-
-
-
-
-
 
 
