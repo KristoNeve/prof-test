@@ -170,23 +170,17 @@ if not sphere_professions.empty:
                     <td style="border: 1px solid #ddd; padding: 12px;">{row['Актуальность']}</td>
                 </tr>
                 """
-            
             html_table += "</table>"
             
-            # ⬇️ ВОТ САМАЯ ВАЖНАЯ СТРОЧКА, БЕЗ НЕЁ БУДЕТ ТЕКСТ ⬇️
+            # Отрисовываем таблицу
             st.markdown(html_table, unsafe_allow_html=True)
             
-    else:
-        st.warning("В базе пока нет профессий для этой сферы.")
-    else:
-        st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
-
-
-
-
-
-
-
+        else:
+            st.warning("В базе пока нет профессий для этой сферы.")
+        else:
+            st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
+            
+           
 
 
 
