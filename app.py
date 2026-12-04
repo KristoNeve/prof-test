@@ -8,7 +8,7 @@ st.write("Передвиньте ползунки от 1 до 10, чтобы о�
 
 @st.cache_resource
 def load_model():
-    return joblib.load('/content/drive/MyDrive/profik_model.pkl')
+    return joblib.load('profik_model.pkl')
 
 model = load_model()
 
