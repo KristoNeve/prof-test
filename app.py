@@ -56,31 +56,29 @@ keywords = {
 # --- 3. КНОПКА И РЕЗУЛЬТАТ ---
 if st.button("Узнать профессию", type="primary"):
     
-    # 1. Считаем баллы с ползунков (от 0 до 1)
+    # 1. Считаем баллы с ползунков
     test_scores = {s: answers[s] / 10.0 for s in spheres_order}
     
-    # 2. Считаем баллы с текста (сколько раз встретилось слово)
+    # 2. Считаем баллы с текста
     text_scores = {s: 0.0 for s in spheres_order}
     text_lower = user_text.lower()
     
     for sphere, words in keywords.items():
         for word in words:
-            # Считаем, сколько раз слово встретилось в тексте
             count = text_lower.count(word)
-            text_scores[sphere] += count * 0.2 # Каждое слово дает +0.2 к сфере
+            text_scores[sphere] += count * 0.2
             
-    # Ограничиваем максимум текста единицей (1.0), чтобы не перевешивало
     for s in spheres_order:
         text_scores[s] = min(1.0, text_scores[s])
         
-    # 3. СУММИРУЕМ баллы (тест + текст) и делим на 2 для нормализации
+    # 3. Суммируем баллы
     combined_scores = {s: (test_scores[s] + text_scores[s]) / 2.0 for s in spheres_order}
     
     # 4. Отправляем в модель
     features = np.array([[combined_scores[s] for s in spheres_order]])
-    probabilities = model.predict_proba(features)[0]
+    probabilities = model.predict_proba(features)[0]  # <--- ВОТ ОНА, НАША ПОТЕРЯШКА!
     
-    # Сглаживаем проценты (возводим в квадрат для большей уверенности)
+    # Сглаживаем проценты
     probabilities = probabilities ** 2 
     probabilities = probabilities / probabilities.sum()
     
@@ -93,24 +91,17 @@ if st.button("Узнать профессию", type="primary"):
     st.success(f"### 🎯 Рекомендуемая сфера: {best_sphere}")
     st.info(f"Уверенность модели: {round(float(best_prob)*100)}%")
     
-    # График вероятностей по сферам
-    st.bar_chart(dict(zip(model.classes_,
-
-
-lities)))
+    # График
+    st.bar_chart(dict(zip(model.classes_, probabilities)))
     
     # --- ВЫВОД ТОП-5 ПРОФЕССИЙ ---
     if professions_df is not None:
         st.markdown(f"### 💼 Топ-5 профессий в сфере «{best_sphere}»:")
         
-        # Фильтруем таблицу: оставляем только выбранную сферу
         sphere_professions = professions_df[professions_df['Сфера'].str.strip() == best_sphere]
         
         if not sphere_professions.empty:
-            # Берем первые 5 профессий (если их меньше, возьмет сколько есть)
             top_5 = sphere_professions.head(5)
-            
-            # Выводим их в виде красивой таблицы
             st.dataframe(
                 top_5[['Профессия', 'Зарплата (руб)', 'Рост']], 
                 use_container_width=True,
@@ -119,9 +110,12 @@ lities)))
         else:
             st.warning("В базе пока нет профессий для этой сферы.")
     else:
-            st.error("Не удалось загрузить базу профессий (Крис.xlsx). Проверьте, загружен ли файл на GitHub.")
-            
-    probabilities = probabilities ** 2 
+        st.error("Не удалось загрузить базу профессий (Крис.xlsx).")
+
+
+
+
+
 
 
 
