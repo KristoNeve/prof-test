@@ -27,7 +27,7 @@ if st.button("Узнать профессию", type="primary"):
     probabilities = model.predict_proba(features)[0]
     # Делаем проценты более "уверенными" (возводим в квадрат и нормализуем)
 probabilities = probabilities ** 2 
-probabilities = probabilities / probabilities.sum(
+probabilities = probabilities / probabilities.sum()
     best_class_index = np.argmax(probabilities)
     best_sphere = model.classes_[best_class_index]
     best_prob = probabilities[best_class_index]
