@@ -98,13 +98,12 @@ if st.button("Узнать профессию", type="primary"):
         st.markdown(f"### 💼 Топ-5 профессий в сфере «{best_sphere}»:")
         
         sphere_professions = professions_df[professions_df['Сфера'].str.strip() == best_sphere]
-        
-                if not sphere_professions.empty:
+
+        if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
             st.markdown("### 💼 Топ-5 профессий в сфере «" + str(best_sphere) + "»:")
             
-            # Создаем красивую HTML-таблицу
             html_table = """<table style="width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 15px;">
 <tr style="background-color: #f8f9fa; color: #333;">
 <th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Профессия</th>
@@ -123,7 +122,6 @@ if st.button("Узнать профессию", type="primary"):
             
             html_table += "</table>"
             
-            # Выводим таблицу
             st.markdown(html_table, unsafe_allow_html=True)
             
         else:
