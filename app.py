@@ -99,14 +99,32 @@ if st.button("Узнать профессию", type="primary"):
         
         sphere_professions = professions_df[professions_df['Сфера'].str.strip() == best_sphere]
         
-        if not sphere_professions.empty:
+                if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
-            # Просто выводим таблицу (Streamlit сам её красиво нарисует)
-            st.dataframe(
-                top_5[['Профессия', 'Описание', 'Кому подходит', 'Зарплата от', 'Зарплата до', 'Путь роста', 'Актуальность']], 
-                use_container_width=True
-            )
+            st.markdown("### 💼 Топ-5 профессий в сфере «" + str(best_sphere) + "»:")
+            
+            # Создаем красивую HTML-таблицу
+            html_table = """<table style="width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 15px;">
+<tr style="background-color: #f8f9fa; color: #333;">
+<th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Профессия</th>
+<th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Описание</th>
+<th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Зарплата</th>
+<th style="padding: 12px; border-bottom: 2px solid #dee2e6; text-align: left;">Путь роста</th>
+</tr>"""
+            
+            for index, row in top_5.iterrows():
+                html_table += "<tr>"
+                html_table += f"<td style='padding: 12px; border-bottom: 1px solid #dee2e6; font-weight: bold; color: #1f77b4;'>{row['Профессия']}</td>"
+                html_table += f"<td style='padding: 12px; border-bottom: 1px solid #dee2e6; line-height: 1.4;'>{row['Описание']}</td>"
+                html_table += f"<td style='padding: 12px; border-bottom: 1px solid #dee2e6; color: #28a745; font-weight: bold;'>{row['Зарплата от']} - {row['Зарплата до']} ₽</td>"
+                html_table += f"<td style='padding: 12px; border-bottom: 1px solid #dee2e6;'>{row['Путь роста']}</td>"
+                html_table += "</tr>"
+            
+            html_table += "</table>"
+            
+            # Выводим таблицу
+            st.markdown(html_table, unsafe_allow_html=True)
             
         else:
             st.warning("В базе пока нет профессий для этой сферы.")
