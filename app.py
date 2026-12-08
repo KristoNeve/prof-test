@@ -5,7 +5,7 @@ import joblib
 
 # Настройка страницы
 st.set_page_config(page_title="Профориентатор", page_icon="🎓")
-st.title("🎓 Тест на профориентацию")
+st.title("🎓Тест на профориентацию")
 st.write("Оцените утверждения и опишите свои интересы, чтобы получить точный результат.")
 
 # Загружаем модель
@@ -31,12 +31,12 @@ spheres_order = ['Техника', 'Люди', 'Творчество', 'Данн
 # --- 1. БЛОК ПОЛЗУНКОВ ---
 st.markdown("### 1. Оцените свои интересы (от 1 до 10)")
 answers = {}
-answers['Техника'] = st.slider("Люблю разбираться в технике и механизмах", 1, 10, 5)
+answers['Техника'] = st.slider("Люблю разбираться в технике и знаю как устроены механизмы", 1, 10, 5)
 answers['Люди'] = st.slider("Мне нравится помогать людям и общаться с ними", 1, 10, 5)
-answers['Творчество'] = st.slider("Я люблю рисовать, писать или создавать что-то новое", 1, 10, 5)
+answers['Творчество'] = st.slider("Я люблю рисовать, писать или создавать что-то творческое", 1, 10, 5)
 answers['Данные'] = st.slider("Мне нравится работать с цифрами, таблицами и аналитикой", 1, 10, 5)
 answers['Природа'] = st.slider("Мне интересно изучать животных, растения и экологию", 1, 10, 5)
-answers['Спорт'] = st.slider("Я люблю спорт и активный образ жизни", 1, 10, 5)
+answers['Спорт'] = st.slider("Я люблю проф. спорт и активный образ жизни", 1, 10, 5)
 
 # --- 2. ТЕКСТОВЫЙ БЛОК ---
 st.markdown("### 2. Расскажите о себе")
@@ -95,14 +95,14 @@ if st.button("Узнать профессию", type="primary"):
     
     # --- ВЫВОД ТОП-5 ПРОФЕССИЙ ---
     if professions_df is not None:
-        st.markdown(f"### 💼 Топ-5 профессий в сфере «{best_sphere}»:")
+#        st.markdown(f"### 💼Топ-5 профессий в сфере «{best_sphere}»:")
         
         sphere_professions = professions_df[professions_df['Сфера'].str.strip() == best_sphere]
 
         if not sphere_professions.empty:
             top_5 = sphere_professions.head(5)
             
-            st.markdown("### 💼 Топ-5 профессий в сфере «" + str(best_sphere) + "»:")
+            st.markdown("### 💼Топ-5 профессий в сфере «" + str(best_sphere) + "»:")
             
             html_table = """<table style="width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 15px;">
 <tr style="background-color: #f8f9fa; color: #333;">
