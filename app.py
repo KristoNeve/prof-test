@@ -65,9 +65,29 @@ keywords = {
 if st.button("Узнать профессию", type="primary"):
     
     # 1. Считаем баллы с ползунков
-    test_scores = {s: answers[s] / 10.0 for s in spheres_order}
+    # 1. Собираем баллы с ползунков и распределяем по сферам
+    test_scores = {s: 0.0 for s in spheres_order}
+    sphere_counts = {s: 0 for s in spheres_order}
     
-    # 2. Считаем баллы с текста
+    # Проходимся по всем вопросам из Excel и смотрим, что выбрал пользователь
+    for index, row in questions_df.iterrows():
+        q_num = row['№']
+        sphere = str(row['Сфера']).strip()
+        
+        if q_num in answers and sphere in test_scores:
+            # Переводим оценку 1-10 в шкалу 0-1
+            score = answers[q_num] / 10.0 
+            test_scores[sphere] += score
+            sphere_counts[sphere] += 1
+            
+    # Считаем средний балл по каждой сфере
+    for s in spheres_order:
+        if sphere_counts[s] > 0:
+            test_scores[s] = test_scores[s] / sphere_counts[s]
+        else:
+            test_scores[s] = 0.0
+            
+    # 2. Считаем баллы с текста (как и раньше)
     text_scores = {s: 0.0 for s in spheres_order}
     text_lower = user_text.lower()
     
